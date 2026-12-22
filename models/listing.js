@@ -49,10 +49,15 @@ owner: {
     ref: "User",
 },
 });
-//Reviews are deleted when a listing is deleted
+//Reviews and wishlist references are cleaned up when a listing is deleted
 listingSchema.post("findOneAndDelete", async (listing) => {
   if (listing) {
     await Review.deleteMany({ _id: { $in: listing.reviews } });
+    const User = mongoose.model("User");
+    await User.updateMany(
+      { wishlist: listing._id },
+      { $pull: { wishlist: listing._id } }
+    );
   }
 });
 

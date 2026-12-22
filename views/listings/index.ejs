@@ -41,32 +41,43 @@
   </div>
 <% } else { %>
 <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+  <% const savedIds = (currUser && currUser.wishlist) ? currUser.wishlist.map((id) => id.toString()) : []; %>
   <% for(let listing of allListings) { %>
-<a href="/listings/<%= listing._id %>" class="listing-link">
-<div class="card col listing-card">      <img src="<%= listing.image %>" class="card-img-top" alt="listing_image"style="height: 20rem"/>
-      <div class="card-img-overlay"></div>
-      <div class="card-body">
-        <p class="card-text">
-          <b><%= listing.title %> </b>  <br />
-          &#8377; <%= listing.price.toLocaleString("en-IN") %> / night <br />
-          <%
-            const validReviews = (listing.reviews || []).filter((r) => r && typeof r.rating === "number");
-            const reviewCount = validReviews.length;
-            const avgRating = reviewCount
-              ? (validReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
-              : null;
-          %>
-          <span class="rating-text">
-            <% if (reviewCount > 0) { %>
-              <i class="fa-solid fa-star rating-star"></i> <%= avgRating %> (<%= reviewCount %> <%= reviewCount === 1 ? "review" : "reviews" %>)
-            <% } else { %>
-              No reviews yet
-            <% } %>
-          </span>
-        </p>
+    <% const isSaved = savedIds.includes(listing._id.toString()); %>
+    <div class="col listing-col">
+      <div class="card listing-card position-relative">
+        <form method="POST" action="/wishlist/<%= listing._id %>" class="wishlist-form">
+          <input type="hidden" name="redirectTo" value="/listings<%= selectedCategory || search ? '?' : '' %><%= selectedCategory ? 'category=' + encodeURIComponent(selectedCategory) : '' %><%= selectedCategory && search ? '&' : '' %><%= search ? 'search=' + encodeURIComponent(search) : '' %>" />
+          <button type="submit" class="wishlist-btn <%= isSaved ? 'saved' : '' %>" aria-label="<%= isSaved ? 'Remove from wishlist' : 'Save to wishlist' %>" title="<%= isSaved ? 'Remove from wishlist' : 'Save to wishlist' %>">
+            <i class="<%= isSaved ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+          </button>
+        </form>
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <img src="<%= listing.image %>" class="card-img-top" alt="listing_image" style="height: 20rem" />
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %> </b>  <br />
+              &#8377; <%= listing.price.toLocaleString("en-IN") %> / night <br />
+              <%
+                const validReviews = (listing.reviews || []).filter((r) => r && typeof r.rating === "number");
+                const reviewCount = validReviews.length;
+                const avgRating = reviewCount
+                  ? (validReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
+                  : null;
+              %>
+              <span class="rating-text">
+                <% if (reviewCount > 0) { %>
+                  <i class="fa-solid fa-star rating-star"></i> <%= avgRating %> (<%= reviewCount %> <%= reviewCount === 1 ? "review" : "reviews" %>)
+                <% } else { %>
+                  No reviews yet
+                <% } %>
+              </span>
+            </p>
+          </div>
+        </a>
       </div>
     </div>
-    </a>
   <% } %>
 </div>
 <% } %>

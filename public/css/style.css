@@ -189,3 +189,33 @@ body {
     color: #fe424d;
 }
 
+/* Wishlist */
+.listing-link {
+    color: #222222;
+}
+
+.wishlist-form {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+}
+
+.wishlist-btn {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    cursor: pointer;
+}
+
+.wishlist-btn:hover,
+.wishlist-btn.saved {
+    color: #fe424d;
+}
+

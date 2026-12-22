@@ -1,7 +1,14 @@
 <% layout("/layouts/boilerplate") %>
 <div class="row mt-3">
-  <div class="col-12 col-md-8 offset-md-3">
-  <h3><%= listing.title %></h3>
+  <div class="col-12 col-md-6 offset-md-3 d-flex justify-content-between align-items-center mb-2">
+    <h3 class="mb-0"><%= listing.title %></h3>
+    <% const isSaved = currUser && currUser.wishlist && currUser.wishlist.some((id) => id.equals(listing._id)); %>
+    <form method="POST" action="/wishlist/<%= listing._id %>">
+      <input type="hidden" name="redirectTo" value="/listings/<%= listing._id %>" />
+      <button type="submit" class="btn btn-sm <%= isSaved ? 'btn-dark' : 'btn-outline-dark' %> text-nowrap ms-2">
+        <i class="<%= isSaved ? 'fa-solid' : 'fa-regular' %> fa-heart"></i> <%= isSaved ? 'Saved' : 'Save' %>
+      </button>
+    </form>
   </div>
 <div class="card col-12 col-md-6 offset-md-3 show-card listing-card">  <img src="<%= listing.image %>" class="card-img-top show-img" alt="listing_image" >
   <div class="card-body">
