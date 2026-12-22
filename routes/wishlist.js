@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const wrapAsync = require("../utils/wrapAsync.js");
 const Listing = require("../models/listing.js");
 const User = require("../models/user.js");
-const { isLoggedIn } = require("../middleware.js");
+const { isLoggedIn } = require("../utils/middleware.js");
 
 //Wishlist Index Route
 router.get(
