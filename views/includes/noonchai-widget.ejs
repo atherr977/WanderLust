@@ -1,0 +1,121 @@
+<div class="noonchai-widget" data-noonchai-root data-upi-id="atherr977-1@okicici" data-payee="Athar Ashraf">
+  <div class="noonchai-header">
+    <h4 class="noonchai-title">Buy Me a Noon Chai Cup &#9749;</h4>
+    <p class="noonchai-subtitle">Support this project via UPI to <b>Athar Ashraf</b>.</p>
+  </div>
+
+  <div class="noonchai-tiers" role="group" aria-label="Select Noon Chai amount">
+    <button type="button" class="noonchai-tier" data-amount="1" aria-pressed="false">
+      <span class="noonchai-tier-price">&#8377;1</span>
+      <span class="noonchai-tier-label">Token of Love</span>
+    </button>
+    <button type="button" class="noonchai-tier active" data-amount="35" aria-pressed="true">
+      <span class="noonchai-popular">Most Popular</span>
+      <span class="noonchai-tier-price">&#8377;35</span>
+      <span class="noonchai-tier-label">One Cup of Noon Chai</span>
+    </button>
+    <button type="button" class="noonchai-tier" data-amount="50" aria-pressed="false">
+      <span class="noonchai-tier-price">&#8377;50</span>
+      <span class="noonchai-tier-label">Extra Strong Noon Chai</span>
+    </button>
+  </div>
+
+  <div class="row g-4 align-items-start mt-1">
+    <div class="col-12 col-md-5 text-center">
+      <div class="noonchai-qr-box">
+        <img
+          src="/api/supporters/qr?amount=35"
+          alt="UPI QR code to pay Athar Ashraf"
+          class="noonchai-qr-img"
+          data-role="qr-img"
+        />
+        <p class="noonchai-qr-meta mb-2">
+          Scan to pay <b>&#8377;<span data-role="amount-text">35</span></b> to <b>Athar Ashraf</b>
+        </p>
+        <div class="noonchai-upi-row">
+          <code class="noonchai-upi-id">atherr977-1@okicici</code>
+          <button type="button" class="btn btn-sm btn-outline-dark" data-role="copy-upi">
+            Copy UPI ID
+          </button>
+        </div>
+      </div>
+      <a
+        href="upi://pay?pa=atherr977-1%40okicici&pn=Athar+Ashraf&am=35&cu=INR&tn=Buy+Me+a+Noon+Chai+Cup"
+        class="btn noonchai-pay-btn w-100 mt-3"
+        data-role="upi-link"
+      >
+        Pay &#8377;<span data-role="pay-amount">35</span> via UPI App
+      </a>
+    </div>
+
+    <div class="col-12 col-md-7">
+      <div class="noonchai-form-card">
+        <h5 class="mb-2 fw-bold">I've Paid &ndash; Add Me to Supporters</h5>
+        <p class="text-muted small mb-3">
+          Submissions stay <b>pending</b> until verified against UPI records.
+        </p>
+        <form data-role="supporter-form" novalidate>
+          <div class="mb-2">
+            <label for="<%= prefix %>-supporter-name" class="form-label small fw-semibold mb-1">Name *</label>
+            <input
+              type="text"
+              id="<%= prefix %>-supporter-name"
+              name="name"
+              class="form-control form-control-sm"
+              placeholder="Your name"
+              maxlength="80"
+              required
+            />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-5">
+              <label for="<%= prefix %>-supporter-amount" class="form-label small fw-semibold mb-1">Amount Paid (&#8377;)</label>
+              <input
+                type="number"
+                id="<%= prefix %>-supporter-amount"
+                name="amount"
+                class="form-control form-control-sm"
+                value="35"
+                readonly
+                data-role="amount-input"
+              />
+            </div>
+            <div class="col-7">
+              <label for="<%= prefix %>-supporter-utr" class="form-label small fw-semibold mb-1">UPI Reference / UTR (optional)</label>
+              <input
+                type="text"
+                id="<%= prefix %>-supporter-utr"
+                name="utr"
+                class="form-control form-control-sm"
+                placeholder="12-digit UTR"
+                maxlength="50"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="<%= prefix %>-supporter-note" class="form-label small fw-semibold mb-1">Short Note (optional)</label>
+            <textarea
+              id="<%= prefix %>-supporter-note"
+              name="note"
+              class="form-control form-control-sm"
+              rows="2"
+              placeholder="Say hello or leave a note"
+              maxlength="200"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-sm w-100" data-role="submit-btn">
+            Submit Supporter Entry
+          </button>
+          <div class="small mt-2 d-none" data-role="form-feedback" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="noonchai-supporters mt-4">
+    <h6 class="fw-bold mb-2">Recent Verified Supporters</h6>
+    <div data-role="supporters-list" class="noonchai-supporters-list">
+      <p class="text-muted small mb-0">Loading verified supporters...</p>
+    </div>
+  </div>
+</div>

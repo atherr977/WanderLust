@@ -1,21 +1,39 @@
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
     <div class="container-fluid">
         <a class="navbar-brand" href="/"><i class="fa-solid fa-hotel"></i></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="d-flex align-items-center gap-2 order-md-3 ms-auto ms-md-2">
+            <button
+                type="button"
+                class="btn noonchai-nav-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#noonChaiModal"
+                aria-label="Buy Me a Noon Chai Cup"
+            >
+                <span aria-hidden="true">&#9749;</span>
+                <span class="d-none d-sm-inline">Buy Me a Noon Chai Cup</span>
+                <span class="d-inline d-sm-none">Noon Chai</span>
+            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse order-md-2" id="navbarNavAltMarkup">
             <div class="navbar-nav">
                 <a class="nav-link" aria-current="page" href="/">Home</a>
                 <a class="nav-link" href="/listings">All Listings</a>
                 <a class="nav-link" href="/listings/new">Add New Listing </a>
             </div>
+            <form class="d-flex mx-md-auto my-2 my-md-0 search-form" role="search" action="/listings" method="GET">
+                <input class="form-control me-2 search-inp" type="search" name="search" value="<%= search %>" placeholder="Search title, city or country" aria-label="Search listings" />
+                <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+            </form>
             <div class="navbar-nav ms-auto">
                 <% if(!currUser) { %>
                     <a class="nav-link" href="/signup">Sign up</a>
                     <a class="nav-link" href="/login">Log in</a>
                     <% } %>
                         <% if(currUser) { %>
+                            <a class="nav-link" href="/wishlist">Wishlist</a>
                             <a class="nav-link" href="/logout">Log out</a>
                             <% } %>
             </div>

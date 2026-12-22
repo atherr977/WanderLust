@@ -3,6 +3,17 @@ const Schema = mongoose.Schema;
 
 const Review = require("./review.js");
 
+const CATEGORIES = [
+  "Beach",
+  "Mountains",
+  "City",
+  "Farm",
+  "Lake",
+  "Camping",
+  "Heritage",
+  "Other",
+];
+
 const listingSchema = new Schema({
   title: {
     type: String,
@@ -20,6 +31,11 @@ const listingSchema = new Schema({
   price: Number,
   location: String,
   country: String,
+  category: {
+    type: String,
+    enum: CATEGORIES,
+    default: "Other",
+  },
 
   reviews: [
   {
@@ -33,12 +49,18 @@ owner: {
     ref: "User",
 },
 });
-//Reviews are deleted when a listing is deleted
+//Reviews and wishlist references are cleaned up when a listing is deleted
 listingSchema.post("findOneAndDelete", async (listing) => {
   if (listing) {
     await Review.deleteMany({ _id: { $in: listing.reviews } });
+    const User = mongoose.model("User");
+    await User.updateMany(
+      { wishlist: listing._id },
+      { $pull: { wishlist: listing._id } }
+    );
   }
 });
 
 const Listing = mongoose.model("Listing", listingSchema);
 module.exports = Listing;
+module.exports.CATEGORIES = CATEGORIES;

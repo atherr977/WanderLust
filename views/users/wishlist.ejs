@@ -1,0 +1,51 @@
+<% layout("/layouts/boilerplate") %>
+<div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+  <h3>My Wishlist</h3>
+  <a href="/listings" class="btn btn-sm btn-outline-dark">Explore listings</a>
+</div>
+
+<% if (wishlistListings.length === 0) { %>
+  <div class="empty-state my-4">
+    <p class="mb-2">Your wishlist is empty.</p>
+    <a href="/listings" class="btn btn-dark btn-sm">Browse listings</a>
+  </div>
+<% } else { %>
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+    <% for (let listing of wishlistListings) { %>
+      <div class="col listing-col">
+        <div class="card listing-card position-relative">
+          <form method="POST" action="/wishlist/<%= listing._id %>" class="wishlist-form">
+            <input type="hidden" name="redirectTo" value="/wishlist" />
+            <button type="submit" class="wishlist-btn saved" aria-label="Remove from wishlist" title="Remove from wishlist">
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </form>
+          <a href="/listings/<%= listing._id %>" class="listing-link">
+            <img src="<%= listing.image %>" class="card-img-top" alt="listing_image" style="height: 20rem" />
+            <div class="card-img-overlay"></div>
+            <div class="card-body">
+              <p class="card-text">
+                <b><%= listing.title %></b><br />
+                &#8377; <%= listing.price.toLocaleString("en-IN") %> / night<br />
+                <%
+                  const validReviews = (listing.reviews || []).filter((r) => r && typeof r.rating === "number");
+                  const reviewCount = validReviews.length;
+                  const avgRating = reviewCount
+                    ? (validReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
+                    : null;
+                %>
+                <span class="rating-text">
+                  <% if (reviewCount > 0) { %>
+                    <i class="fa-solid fa-star rating-star"></i> <%= avgRating %> (<%= reviewCount %> <%= reviewCount === 1 ? "review" : "reviews" %>)
+                  <% } else { %>
+                    No reviews yet
+                  <% } %>
+                </span>
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+<% } %>

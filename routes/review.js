@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router({ mergeParams: true });
+const mongoose = require("mongoose");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const Review = require("../models/review.js");
@@ -13,7 +14,16 @@ router.post(
   isLoggedIn,
   validateReview,
   wrapAsync(async (req, res) => {
-    let listing = await Listing.findById(req.params.id);
+    let { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
+    }
+    let listing = await Listing.findById(id);
+    if (!listing) {
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
+    }
     let newReview = new Review(req.body.review);
     newReview.author = req.user._id;
     listing.reviews.push(newReview);

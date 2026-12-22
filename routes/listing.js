@@ -1,24 +1,47 @@
 const express = require("express");
 const router = express.Router();
+const mongoose = require("mongoose");
 const wrapAsync = require("../utils/wrapAsync.js");
 const Listing = require("../models/listing.js");
 const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
 
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+//Index Route
 router.get("/", wrapAsync(async (req, res) => {
-  const allListings = await Listing.find({});
+  let { search, category } = req.query;
+  let query = {};
 
-  console.log("=================================");
-  console.log("TOTAL LISTINGS:", allListings.length);
-  console.log("FIRST LISTING:", allListings[0]);
-  console.log("=================================");
+  if (search && search.trim()) {
+    let regex = new RegExp(escapeRegex(search.trim()), "i");
+    query.$or = [
+      { title: regex },
+      { location: regex },
+      { country: regex },
+    ];
+  }
 
-  res.render("listings/index.ejs", { allListings });
+  let selectedCategory = "";
+  if (category && Listing.CATEGORIES.includes(category)) {
+    query.category = category;
+    selectedCategory = category;
+  }
+
+  const allListings = await Listing.find(query).populate("reviews", "rating");
+  res.render("listings/index.ejs", {
+    allListings,
+    search: search ? search.trim() : "",
+    selectedCategory,
+    categories: Listing.CATEGORIES,
+  });
 }));
 
 //New Route(Keep this route above the show route
 // because otherwise it will be treated as an id and will not work)
 router.get("/new", isLoggedIn, (req, res) => {
-  res.render("listings/new.ejs");
+  res.render("listings/new.ejs", { categories: Listing.CATEGORIES });
 });
 
 //Show Route
@@ -26,6 +49,10 @@ router.get(
   "/:id",
   wrapAsync(async (req, res) => {
     let { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
+    }
 const listing = await Listing.findById(id)
   .populate({
     path: "reviews",
@@ -62,7 +89,7 @@ router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(async (req, res) => {
     req.flash("error", "Listing you requested for does not exist!");
     return res.redirect("/listings");
   }
-  res.render("listings/edit.ejs", { listing });
+  res.render("listings/edit.ejs", { listing, categories: Listing.CATEGORIES });
 }));
 
 //Update Route

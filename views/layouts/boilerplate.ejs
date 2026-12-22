@@ -27,12 +27,23 @@
     <%- body %>
 </div>
 
+    <% if (typeof hideSupportWidget === "undefined" || !hideSupportWidget) { %>
+      <section class="container my-5" id="noon-chai-support">
+        <div class="noonchai-bottom-section">
+          <%- include("../includes/noonchai-widget.ejs", { prefix: "bottom" }) %>
+        </div>
+      </section>
+    <% } %>
+
+    <%- include("../includes/noonchai-modal.ejs") %>
+
        <%- include("../includes/footer.ejs") %>
         
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
             crossorigin="anonymous"></script>
-        <script src="/js/script.js"></script>    
+        <script src="/js/script.js"></script>
+        <script src="/js/noonchai.js"></script>    
 
 </body>
 

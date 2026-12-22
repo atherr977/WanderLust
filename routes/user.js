@@ -11,7 +11,7 @@ router.get("/signup", (req, res) => {
 
 router.post(
   "/signup",
-  wrapAsync(async (req, res) => {
+  wrapAsync(async (req, res, next) => {
     try {
       let { username, email, password } = req.body;
       const newUser = new User({ email, username });
@@ -48,6 +48,10 @@ router.post(
 
     req.flash("success", "Welcome back to Wanderlust!");
     let redirectUrl = res.locals.redirectUrl || "/listings";
+    if (redirectUrl.includes("/reviews") || redirectUrl.includes("_method=")) {
+      let match = redirectUrl.match(/^\/listings\/([a-f\d]{24})/i);
+      redirectUrl = match ? `/listings/${match[1]}` : "/listings";
+    }
     res.redirect(redirectUrl);
 }
 );
