@@ -5,10 +5,26 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const Listing = require("../models/listing.js");
 const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
 
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 //Index Route
 router.get("/", wrapAsync(async (req, res) => {
-  const allListings = await Listing.find({});
-  res.render("listings/index.ejs", { allListings });
+  let { search } = req.query;
+  let query = {};
+
+  if (search && search.trim()) {
+    let regex = new RegExp(escapeRegex(search.trim()), "i");
+    query.$or = [
+      { title: regex },
+      { location: regex },
+      { country: regex },
+    ];
+  }
+
+  const allListings = await Listing.find(query);
+  res.render("listings/index.ejs", { allListings, search: search ? search.trim() : "" });
 }));
 
 //New Route(Keep this route above the show route

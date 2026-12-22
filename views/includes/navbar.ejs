@@ -10,6 +10,10 @@
                 <a class="nav-link" href="/listings">All Listings</a>
                 <a class="nav-link" href="/listings/new">Add New Listing </a>
             </div>
+            <form class="d-flex mx-md-auto my-2 my-md-0 search-form" role="search" action="/listings" method="GET">
+                <input class="form-control me-2 search-inp" type="search" name="search" value="<%= search %>" placeholder="Search title, city or country" aria-label="Search listings" />
+                <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+            </form>
             <div class="navbar-nav ms-auto">
                 <% if(!currUser) { %>
                     <a class="nav-link" href="/signup">Sign up</a>

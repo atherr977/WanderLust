@@ -1,8 +1,19 @@
 <% layout("/layouts/boilerplate") %>
-  <h3>All Listings</h3>
+  <div class="d-flex justify-content-between align-items-center mt-3 mb-2">
+    <h3>All Listings</h3>
+    <% if (search) { %>
+      <a href="/listings" class="btn btn-sm btn-outline-dark">Clear search</a>
+    <% } %>
+  </div>
   <!-- <form method="GET" action="/listings/new">
     <button>Create New Listing</button>
   </form> -->
+<% if (allListings.length === 0) { %>
+  <div class="empty-state my-4">
+    <p class="mb-2">No listings found<% if (search) { %> for "<%= search %>"<% } %>.</p>
+    <a href="/listings" class="btn btn-dark btn-sm">View all listings</a>
+  </div>
+<% } else { %>
 <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
   <% for(let listing of allListings) { %>
 <a href="/listings/<%= listing._id %>" class="listing-link">
@@ -18,3 +29,4 @@
     </a>
   <% } %>
 </div>
+<% } %>

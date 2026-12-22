@@ -117,3 +117,31 @@ body {
   padding-right: 0;
 }
 
+/* Search Bar */
+.search-btn {
+    background-color: #fe424d !important;
+    color: white !important;
+    border-radius: 25px !important;
+    padding: 0.4rem 1rem !important;
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    background-color: #e03742 !important;
+    color: white !important;
+}
+
+.search-inp {
+    border-radius: 25px !important;
+    padding: 0.4rem 1.2rem !important;
+    font-size: 0.9rem !important;
+    min-width: 14rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 1rem;
+}
+
