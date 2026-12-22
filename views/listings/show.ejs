@@ -65,6 +65,7 @@
       <h5 class="card-title">@<i><%= review.author ? review.author.username : "Unknown" %></i></h5>
       <p class="card-text"><%= review.comment %></p>
       <p class="card-text"><%= review.rating %> stars</p>
+      <% if(currUser && review.author && review.author._id.equals(currUser._id)) { %>
       <form
   class="mb-3"
   method="POST"
@@ -72,6 +73,7 @@
 >
   <button class="btn btn-sm btn-dark">Delete</button>
 </form>
+      <% } %>
     </div>
   </div>
   <% } %>
