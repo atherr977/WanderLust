@@ -10,7 +10,8 @@
     <b>Description:</b> <%= listing.description %> <br />
     &#8377; <b><%= listing.price.toLocaleString("en-IN") %> </b>/ night <br />
     Location: <b><%= listing.location %> </b><br />
-    Country: <b><%= listing.country %> </b>
+    Country: <b><%= listing.country %> </b><br />
+    Category: <b><%= listing.category || "Other" %></b>
   </p>
 </div>
 </div>

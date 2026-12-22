@@ -11,7 +11,7 @@ function escapeRegex(text) {
 
 //Index Route
 router.get("/", wrapAsync(async (req, res) => {
-  let { search } = req.query;
+  let { search, category } = req.query;
   let query = {};
 
   if (search && search.trim()) {
@@ -23,14 +23,25 @@ router.get("/", wrapAsync(async (req, res) => {
     ];
   }
 
+  let selectedCategory = "";
+  if (category && Listing.CATEGORIES.includes(category)) {
+    query.category = category;
+    selectedCategory = category;
+  }
+
   const allListings = await Listing.find(query);
-  res.render("listings/index.ejs", { allListings, search: search ? search.trim() : "" });
+  res.render("listings/index.ejs", {
+    allListings,
+    search: search ? search.trim() : "",
+    selectedCategory,
+    categories: Listing.CATEGORIES,
+  });
 }));
 
 //New Route(Keep this route above the show route
 // because otherwise it will be treated as an id and will not work)
 router.get("/new", isLoggedIn, (req, res) => {
-  res.render("listings/new.ejs");
+  res.render("listings/new.ejs", { categories: Listing.CATEGORIES });
 });
 
 //Show Route
@@ -78,7 +89,7 @@ router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(async (req, res) => {
     req.flash("error", "Listing you requested for does not exist!");
     return res.redirect("/listings");
   }
-  res.render("listings/edit.ejs", { listing });
+  res.render("listings/edit.ejs", { listing, categories: Listing.CATEGORIES });
 }));
 
 //Update Route

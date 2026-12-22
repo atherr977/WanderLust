@@ -3,6 +3,17 @@ const Schema = mongoose.Schema;
 
 const Review = require("./review.js");
 
+const CATEGORIES = [
+  "Beach",
+  "Mountains",
+  "City",
+  "Farm",
+  "Lake",
+  "Camping",
+  "Heritage",
+  "Other",
+];
+
 const listingSchema = new Schema({
   title: {
     type: String,
@@ -20,6 +31,11 @@ const listingSchema = new Schema({
   price: Number,
   location: String,
   country: String,
+  category: {
+    type: String,
+    enum: CATEGORIES,
+    default: "Other",
+  },
 
   reviews: [
   {
@@ -42,3 +58,4 @@ listingSchema.post("findOneAndDelete", async (listing) => {
 
 const Listing = mongoose.model("Listing", listingSchema);
 module.exports = Listing;
+module.exports.CATEGORIES = CATEGORIES;

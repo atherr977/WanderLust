@@ -145,3 +145,37 @@ body {
     border-radius: 1rem;
 }
 
+/* Category Filters */
+#filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ebebeb;
+    -webkit-overflow-scrolling: touch;
+}
+
+.filter {
+    text-align: center;
+    color: #555;
+    text-decoration: none;
+    opacity: 0.75;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid transparent;
+    flex: 0 0 auto;
+}
+
+.filter:hover,
+.filter.active {
+    opacity: 1;
+    color: #222222;
+    border-bottom: 2px solid #fe424d;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+    margin-top: 0.25rem;
+}
+

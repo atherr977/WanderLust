@@ -1,8 +1,34 @@
 <% layout("/layouts/boilerplate") %>
-  <div class="d-flex justify-content-between align-items-center mt-3 mb-2">
-    <h3>All Listings</h3>
-    <% if (search) { %>
-      <a href="/listings" class="btn btn-sm btn-outline-dark">Clear search</a>
+  <%
+    const categoryIcons = {
+      Beach: "fa-umbrella-beach",
+      Mountains: "fa-mountain",
+      City: "fa-city",
+      Farm: "fa-tractor",
+      Lake: "fa-water",
+      Camping: "fa-campground",
+      Heritage: "fa-landmark",
+      Other: "fa-globe",
+    };
+    const searchParam = search ? "&search=" + encodeURIComponent(search) : "";
+    const allHref = search ? "/listings?search=" + encodeURIComponent(search) : "/listings";
+  %>
+  <div id="filters" class="mt-3 mb-2">
+    <a href="<%= allHref %>" class="filter <%= !selectedCategory ? 'active' : '' %>">
+      <div><i class="fa-solid fa-border-all"></i></div>
+      <p>All</p>
+    </a>
+    <% for (let cat of categories) { %>
+      <a href="/listings?category=<%= encodeURIComponent(cat) %><%= searchParam %>" class="filter <%= selectedCategory === cat ? 'active' : '' %>">
+        <div><i class="fa-solid <%= categoryIcons[cat] || 'fa-tag' %>"></i></div>
+        <p><%= cat %></p>
+      </a>
+    <% } %>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mt-2 mb-2">
+    <h3><%= selectedCategory ? selectedCategory + " Listings" : "All Listings" %></h3>
+    <% if (search || selectedCategory) { %>
+      <a href="/listings" class="btn btn-sm btn-outline-dark">Clear filters</a>
     <% } %>
   </div>
   <!-- <form method="GET" action="/listings/new">
@@ -10,7 +36,7 @@
   </form> -->
 <% if (allListings.length === 0) { %>
   <div class="empty-state my-4">
-    <p class="mb-2">No listings found<% if (search) { %> for "<%= search %>"<% } %>.</p>
+    <p class="mb-2">No listings found<% if (search) { %> for "<%= search %>"<% } %><% if (selectedCategory) { %> in <%= selectedCategory %><% } %>.</p>
     <a href="/listings" class="btn btn-dark btn-sm">View all listings</a>
   </div>
 <% } else { %>
