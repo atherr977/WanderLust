@@ -48,6 +48,10 @@ router.post(
 
     req.flash("success", "Welcome back to Wanderlust!");
     let redirectUrl = res.locals.redirectUrl || "/listings";
+    if (redirectUrl.includes("/reviews") || redirectUrl.includes("_method=")) {
+      let match = redirectUrl.match(/^\/listings\/([a-f\d]{24})/i);
+      redirectUrl = match ? `/listings/${match[1]}` : "/listings";
+    }
     res.redirect(redirectUrl);
 }
 );
