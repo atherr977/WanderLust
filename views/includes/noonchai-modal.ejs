@@ -1,0 +1,22 @@
+<div class="modal fade" id="noonChaiModal" tabindex="-1" aria-labelledby="noonChaiModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content noonchai-modal-content">
+      <div class="modal-header border-0 pb-0">
+        <span id="noonChaiModalLabel" class="visually-hidden">Buy Me a Noon Chai Cup</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <%- include("./noonchai-widget.ejs", { prefix: "modal" }) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3 noonchai-toast-wrap">
+  <div id="noonChaiToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body" id="noonChaiToastBody">UPI ID copied!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>

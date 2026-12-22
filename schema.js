@@ -29,3 +29,10 @@ module.exports.reviewSchema = Joi.object({
     comment: Joi.string().required(),
   }).required(),
 });
+
+module.exports.supporterSchema = Joi.object({
+  name: Joi.string().trim().min(1).max(80).required(),
+  amount: Joi.number().valid(1, 35, 50).required(),
+  utr: Joi.string().trim().max(50).allow("", null),
+  note: Joi.string().trim().max(200).allow("", null),
+});

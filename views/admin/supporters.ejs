@@ -1,0 +1,90 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-4 mb-5">
+  <div class="col-12 col-md-10 offset-md-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">Noon Chai Supporter Verification</h3>
+      <% if (isAdmin) { %>
+        <form method="POST" action="/admin/supporters/logout">
+          <button class="btn btn-sm btn-outline-dark">Sign out</button>
+        </form>
+      <% } %>
+    </div>
+
+    <% if (!isAdmin) { %>
+      <div class="card p-4 col-12 col-md-6">
+        <p class="text-muted mb-3">
+          Enter your <code>ADMIN_SECRET</code> to review pending UPI submissions
+          and mark verified payments.
+        </p>
+        <form method="POST" action="/admin/supporters/login">
+          <div class="mb-3">
+            <label for="secret" class="form-label">Admin Secret</label>
+            <input
+              type="password"
+              name="secret"
+              id="secret"
+              class="form-control"
+              required
+            />
+          </div>
+          <button class="btn btn-dark">Unlock</button>
+        </form>
+      </div>
+    <% } else { %>
+      <p class="text-muted">
+        Only entries marked <b>verified</b> appear publicly. Always match the
+        amount and UTR against your UPI app history before verifying.
+      </p>
+
+      <% if (supporters.length === 0) { %>
+        <div class="empty-state">No supporter submissions yet.</div>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>UTR</th>
+                <th>Note</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for (let s of supporters) { %>
+                <tr>
+                  <td><%= new Date(s.createdAt).toLocaleString("en-IN") %></td>
+                  <td><%= s.name %></td>
+                  <td>&#8377;<%= s.amount %></td>
+                  <td><%= s.utr || "—" %></td>
+                  <td><%= s.note || "—" %></td>
+                  <td>
+                    <span class="badge <%= s.status === 'verified' ? 'bg-success' : s.status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark' %>">
+                      <%= s.status %>
+                    </span>
+                  </td>
+                  <td class="text-nowrap">
+                    <% if (s.status !== "verified") { %>
+                      <form method="POST" action="/api/supporters/<%= s._id %>/status?_method=PATCH" class="d-inline">
+                        <input type="hidden" name="status" value="verified" />
+                        <button class="btn btn-sm btn-success">Verify</button>
+                      </form>
+                    <% } %>
+                    <% if (s.status !== "rejected") { %>
+                      <form method="POST" action="/api/supporters/<%= s._id %>/status?_method=PATCH" class="d-inline">
+                        <input type="hidden" name="status" value="rejected" />
+                        <button class="btn btn-sm btn-outline-danger">Reject</button>
+                      </form>
+                    <% } %>
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    <% } %>
+  </div>
+</div>
