@@ -116,7 +116,12 @@ app.use((err, req, res, next) => {
   // res.status(statusCode).send(message);
 });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
-});
+const port = process.env.PORT || 8080;
+
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`server is listening to port ${port}`);
+  });
+}
+
 module.exports = app;
