@@ -6,17 +6,17 @@
 <div class="card col-6 offset-3 show-card listing-card">  <img src="<%= listing.image %>" class="card-img-top show-img" alt="listing_image" >
   <div class="card-body">
   <p class="card-text">
-    <b>Owner:</b> <%= listing.owner.username %> <br />
-    <p> <b>Description:</b> <%= listing.description %> </p> <br />
+    <b>Owner:</b> <%= listing.owner ? listing.owner.username : "Unknown" %> <br />
+    <b>Description:</b> <%= listing.description %> <br />
     &#8377; <b><%= listing.price.toLocaleString("en-IN") %> </b>/ night <br />
-    Location:<b><%= listing.location %> </b><br />
-    Country:<b><%= listing.country %> </b>
+    Location: <b><%= listing.location %> </b><br />
+    Country: <b><%= listing.country %> </b>
   </p>
 </div>
 </div>
  <br />
 
- <% if(currUser && listing.owner._id.equals(currUser._id)) { %>
+ <% if(currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
 <div class="btns">
   <a
     href="/listings/<%= listing._id %>/edit"
@@ -62,7 +62,7 @@
   <% for(review of listing.reviews) { %>
   <div class="card col-5 ms-3 mb-3">
     <div class="card-body">
-      <h5 class="card-title">@<i><%= review.author.username %></h5>
+      <h5 class="card-title">@<i><%= review.author ? review.author.username : "Unknown" %></i></h5>
       <p class="card-text"><%= review.comment %></p>
       <p class="card-text"><%= review.rating %> stars</p>
       <form

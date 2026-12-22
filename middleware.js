@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Listing = require("./models/listing");
 const Review = require("./models/review");
 const ExpressError = require("./utils/ExpressError.js");
@@ -22,8 +23,16 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 
 module.exports.isOwner = async (req, res, next) => {
     let { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        req.flash("error", "Listing you requested for does not exist!");
+        return res.redirect("/listings");
+    }
     let listing = await Listing.findById(id);
-    if (!listing.owner.equals(res.locals.currUser._id)) {
+    if (!listing) {
+        req.flash("error", "Listing you requested for does not exist!");
+        return res.redirect("/listings");
+    }
+    if (!listing.owner || !listing.owner.equals(res.locals.currUser._id)) {
         req.flash("error", "You don't have the Ownership of this listing");
         return res.redirect(`/listings/${id}`);
     }
@@ -54,8 +63,20 @@ module.exports.validateReview = (req, res, next) => {
 
 module.exports.isReviewAuthor = async (req, res, next) => {
     let { id, reviewId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        req.flash("error", "Listing you requested for does not exist!");
+        return res.redirect("/listings");
+    }
+    if (!mongoose.Types.ObjectId.isValid(reviewId)) {
+        req.flash("error", "Review you requested for does not exist!");
+        return res.redirect(`/listings/${id}`);
+    }
     let review = await Review.findById(reviewId);
-    if (!review.author.equals(res.locals.currUser._id)) {
+    if (!review) {
+        req.flash("error", "Review you requested for does not exist!");
+        return res.redirect(`/listings/${id}`);
+    }
+    if (!review.author || !review.author.equals(res.locals.currUser._id)) {
         req.flash("error", "You are not the author of this review");
         return res.redirect(`/listings/${id}`);
     }
