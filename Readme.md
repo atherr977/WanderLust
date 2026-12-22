@@ -151,6 +151,7 @@ WanderLust/
 │
 ├── utils/
 │   ├── ExpressError.js
+│   ├── middleware.js
 │   └── wrapAsync.js
 │
 ├── views/
@@ -162,7 +163,6 @@ WanderLust/
 │   └── error.ejs
 │
 ├── app.js
-├── middleware.js
 ├── schema.js
 ├── vercel.json
 ├── package.json
