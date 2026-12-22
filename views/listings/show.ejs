@@ -11,7 +11,21 @@
     &#8377; <b><%= listing.price.toLocaleString("en-IN") %> </b>/ night <br />
     Location: <b><%= listing.location %> </b><br />
     Country: <b><%= listing.country %> </b><br />
-    Category: <b><%= listing.category || "Other" %></b>
+    Category: <b><%= listing.category || "Other" %></b><br />
+    <%
+      const validReviews = (listing.reviews || []).filter((r) => r && typeof r.rating === "number");
+      const reviewCount = validReviews.length;
+      const avgRating = reviewCount
+        ? (validReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
+        : null;
+    %>
+    <span class="rating-text">
+      <% if (reviewCount > 0) { %>
+        <i class="fa-solid fa-star rating-star"></i> <b><%= avgRating %></b> (<%= reviewCount %> <%= reviewCount === 1 ? "review" : "reviews" %>)
+      <% } else { %>
+        No reviews yet
+      <% } %>
+    </span>
   </p>
 </div>
 </div>
@@ -59,6 +73,9 @@
       <% } %>
 
 <p><b>All Reviews</b></p>
+<% if (listing.reviews.length === 0) { %>
+  <p class="text-muted">No reviews yet.</p>
+<% } %>
 <div class="row">
   <% for(review of listing.reviews) { %>
   <div class="card col-12 col-md-5 ms-md-3 mb-3">

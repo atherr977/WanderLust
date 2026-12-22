@@ -29,7 +29,7 @@ router.get("/", wrapAsync(async (req, res) => {
     selectedCategory = category;
   }
 
-  const allListings = await Listing.find(query);
+  const allListings = await Listing.find(query).populate("reviews", "rating");
   res.render("listings/index.ejs", {
     allListings,
     search: search ? search.trim() : "",

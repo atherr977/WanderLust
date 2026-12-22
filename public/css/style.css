@@ -179,3 +179,13 @@ body {
     margin-top: 0.25rem;
 }
 
+/* Ratings */
+.rating-text {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.rating-star {
+    color: #fe424d;
+}
+

@@ -48,7 +48,21 @@
       <div class="card-body">
         <p class="card-text">
           <b><%= listing.title %> </b>  <br />
-          &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
+          &#8377; <%= listing.price.toLocaleString("en-IN") %> / night <br />
+          <%
+            const validReviews = (listing.reviews || []).filter((r) => r && typeof r.rating === "number");
+            const reviewCount = validReviews.length;
+            const avgRating = reviewCount
+              ? (validReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
+              : null;
+          %>
+          <span class="rating-text">
+            <% if (reviewCount > 0) { %>
+              <i class="fa-solid fa-star rating-star"></i> <%= avgRating %> (<%= reviewCount %> <%= reviewCount === 1 ? "review" : "reviews" %>)
+            <% } else { %>
+              No reviews yet
+            <% } %>
+          </span>
         </p>
       </div>
     </div>
