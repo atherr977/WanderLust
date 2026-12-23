@@ -27,14 +27,6 @@
     <%- body %>
 </div>
 
-    <% if (typeof hideSupportWidget === "undefined" || !hideSupportWidget) { %>
-      <section class="container my-5" id="noon-chai-support">
-        <div class="noonchai-bottom-section">
-          <%- include("../includes/noonchai-widget.ejs", { prefix: "bottom" }) %>
-        </div>
-      </section>
-    <% } %>
-
     <%- include("../includes/noonchai-modal.ejs") %>
 
        <%- include("../includes/footer.ejs") %>

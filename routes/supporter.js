@@ -151,14 +151,12 @@ router.get(
       return res.render("admin/supporters.ejs", {
         isAdmin: false,
         supporters: [],
-        hideSupportWidget: true,
       });
     }
     const supporters = await Supporter.find({}).sort({ createdAt: -1 });
     res.render("admin/supporters.ejs", {
       isAdmin: true,
       supporters,
-      hideSupportWidget: true,
     });
   })
 );
