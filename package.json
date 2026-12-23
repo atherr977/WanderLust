@@ -1,7 +1,7 @@
 {
   "name": "wonderlust",
   "version": "1.0.0",
-  "description": "🚧 **Project Under Development**",
+  "description": "Full-stack property listings app built with Node.js, Express 5, MongoDB, Mongoose, and EJS.",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

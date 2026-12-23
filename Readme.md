@@ -1,516 +1,119 @@
-# 🌍 WanderLust
+# WanderLust
 
-**WanderLust** is a full-stack travel accommodation platform where users can discover, create, manage, and review property listings from different locations.
+WanderLust is a full-stack property listings app built with Node.js, Express 5, MongoDB, Mongoose 9, EJS (`ejs-mate`), Passport (local), Joi, and Bootstrap 5.
 
-The application follows an **MVC (Model–View–Controller)** architecture and uses **Node.js, Express.js, MongoDB, Mongoose, and EJS** to provide a dynamic server-rendered web experience.
+**Live site:** https://wander-lust-two-delta.vercel.app
 
----
+## Features
 
-## ✨ Features
+- **Accounts and auth:** Signup, login, logout, persistent sessions stored in MongoDB (`connect-mongo`), and owner/author checks so only owners can edit or delete their listings and only authors can delete their reviews.
+- **Listings:** Browse all listings, view details, create, edit, and delete listings with prices formatted in INR (`₹`).
+- **Search:** Search listings from the navbar by title, location, or country.
+- **Categories:** Filter listings by `Beach`, `Mountains`, `City`, `Farm`, `Lake`, `Camping`, `Heritage`, or `Other`, and pick a category when creating or editing a listing.
+- **Reviews and ratings:** Leave ratings (1–5) and comments, delete your own reviews, and see average ratings and review counts on listing cards and detail pages (or "No reviews yet").
+- **Wishlist:** Logged-in users can save and unsave listings and view them at `/wishlist`.
+- **Buy Me a Noon Chai Cup:** Optional UPI support widget (navbar modal and bottom section) with dynamic QR codes (`qrcode`), copyable UPI ID, `upi://pay` link, pending supporter submissions (`POST /api/supporters`), and manual admin verification at `/admin/supporters`.
+- **Error handling and validation:** Client-side Bootstrap validation, server-side Joi validation, invalid ObjectId handling, `wrapAsync`, `ExpressError`, and simple `/privacy` and `/terms` pages.
 
-### 🔐 User Authentication
+## Tech Stack
 
-* User registration and login
-* Secure session-based authentication
-* Logout functionality
-* Protected routes for authenticated users
-* Authorization for listing and review actions
+- **Backend:** Node.js (`22.x`), Express 5, CommonJS
+- **Database:** MongoDB / MongoDB Atlas, Mongoose 9
+- **Sessions & Auth:** `express-session`, `connect-mongo` v6, `passport`, `passport-local`, `passport-local-mongoose`, `connect-flash`
+- **Validation & Utilities:** Joi, `method-override`, `dotenv`, `qrcode`
+- **Views & Styling:** EJS, `ejs-mate`, Bootstrap 5.3.8, Font Awesome, Plus Jakarta Sans
+- **Hosting:** Vercel (zero-config Express; static files in `public/` served by Vercel CDN)
 
-### 🏠 Property Listings
-
-* Browse all available accommodations
-* View detailed information about individual listings
-* Create new property listings
-* Edit existing listings
-* Delete listings
-* Owner-based authorization
-
-### ⭐ Review System
-
-* Add reviews to property listings
-* Display reviews on listing pages
-* Delete reviews
-* Review-author authorization
-* Server-side review validation
-
-### 🎨 Dynamic Server-Side Rendering
-
-* EJS templating
-* Reusable layouts using `ejs-mate`
-* Dynamic listing, authentication, review, and error pages
-* Responsive frontend using CSS and Bootstrap
-
-### 🛡️ Validation & Error Handling
-
-* Joi-based request validation
-* Mongoose schema validation
-* Custom `ExpressError` class
-* Asynchronous error handling using `wrapAsync`
-* Centralized Express error-handling middleware
-* Custom error page
-
-### 🗄️ Database
-
-* MongoDB for persistent application data
-* Mongoose for schema definition and database interaction
-* Separate models for users, listings, and reviews
-* MongoDB Atlas support for production deployment
-
----
-
-## 🛠️ Tech Stack
-
-| Category             | Technologies                     |
-| -------------------- | -------------------------------- |
-| Runtime              | Node.js                          |
-| Backend              | Express.js                       |
-| Database             | MongoDB                          |
-| ODM                  | Mongoose                         |
-| Templating           | EJS                              |
-| Layouts              | ejs-mate                         |
-| Authentication       | Passport.js / Passport Local     |
-| Validation           | Joi                              |
-| Sessions             | express-session                  |
-| Session Store        | connect-mongo                    |
-| Flash Messages       | connect-flash                    |
-| Frontend             | HTML, CSS, JavaScript, Bootstrap |
-| HTTP Method Override | method-override                  |
-| Deployment           | Vercel                           |
-| Version Control      | Git & GitHub                     |
-
----
-
-## 🏗️ Architecture
-
-WanderLust follows an **MVC-inspired architecture**:
-
-```text
-                     ┌──────────────────┐
-                     │      Client      │
-                     └────────┬─────────┘
-                              │
-                              ▼
-                     ┌──────────────────┐
-                     │  Express Routes  │
-                     └────────┬─────────┘
-                              │
-                              ▼
-                     ┌──────────────────┐
-                     │    Middleware    │
-                     │ Authentication   │
-                     │ Authorization    │
-                     │ Validation       │
-                     └────────┬─────────┘
-                              │
-                              ▼
-                     ┌──────────────────┐
-                     │   Controllers /  │
-                     │  Route Handlers  │
-                     └────────┬─────────┘
-                              │
-                    ┌─────────┴─────────┐
-                    ▼                   ▼
-             ┌─────────────┐     ┌─────────────┐
-             │   Mongoose  │     │    EJS      │
-             │    Models   │     │    Views    │
-             └──────┬──────┘     └─────────────┘
-                    │
-                    ▼
-             ┌─────────────┐
-             │   MongoDB   │
-             └─────────────┘
-```
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 WanderLust/
-│
-├── controllers/
-│   └── ...
-│
 ├── init/
-│   ├── data.js
-│   └── index.js
-│
+│   ├── data.js          # Sample listings with categories
+│   └── index.js         # Safe seed script (creates/finds demo user)
 ├── models/
 │   ├── listing.js
 │   ├── review.js
+│   ├── supporter.js
 │   └── user.js
-│
 ├── public/
-│   ├── css/
+│   ├── css/style.css
 │   └── js/
-│
+│       ├── noonchai.js
+│       └── script.js
 ├── routes/
 │   ├── listing.js
 │   ├── review.js
-│   └── user.js
-│
+│   ├── supporter.js
+│   ├── user.js
+│   └── wishlist.js
 ├── utils/
 │   ├── ExpressError.js
-│   ├── middleware.js
+│   ├── middleware.js    # Kept in utils/ so Vercel does not treat it as Routing Middleware
 │   └── wrapAsync.js
-│
 ├── views/
+│   ├── admin/supporters.ejs
 │   ├── includes/
-│   ├── layouts/
-│   │   └── boilerplate.ejs
+│   ├── layouts/boilerplate.ejs
 │   ├── listings/
 │   ├── users/
-│   └── error.ejs
-│
+│   ├── privacy.ejs
+│   └── terms.ejs
+├── .env.example
 ├── app.js
-├── schema.js
-├── vercel.json
 ├── package.json
-└── README.md
+├── schema.js
+└── vercel.json
 ```
 
----
-
-# 🚀 Local Setup
-
-## 1. Clone the Repository
-
-```bash
-git clone https://github.com/atherr977/WanderLust.git
-cd WanderLust
-```
-
-## 2. Install Dependencies
-
-```bash
-npm install
-```
-
-## 3. Configure Environment Variables
-
-Create a `.env` file in the root directory:
-
-```env
-ATLASDB=mongodb+srv://<username>:<password>@<cluster-url>/wanderlust
-SECRET=your_session_secret
-```
-
-> **Important:** Never commit your `.env` file or expose your MongoDB credentials publicly.
-
-Make sure `.env` is included in `.gitignore`:
-
-```text
-.env
-node_modules/
-```
-
-## 4. Start the Application
-
-For development:
-
-```bash
-npm start
-```
-
-Or, if your project uses Nodemon:
-
-```bash
-npm run dev
-```
-
-The application will typically be available at:
-
-```text
-http://localhost:8080
-```
-
----
-
-# 🗃️ Database Setup
-
-WanderLust uses **MongoDB** as its database.
-
-You can use either:
-
-* A local MongoDB server
-* MongoDB Atlas
-
-### MongoDB Atlas
-
-Create a MongoDB Atlas cluster and configure the connection string in `.env`:
-
-```env
-ATLASDB=mongodb+srv://<username>:<password>@<cluster-url>/wanderlust
-```
-
-The application connects to MongoDB using **Mongoose**.
-
----
-
-# 🌱 Database Seeding
-
-The project includes initialization scripts for adding sample listings.
-
-From the project directory:
-
-```bash
-node init/index.js
-```
-
-Depending on the implementation, this may populate the database with the sample data contained in:
-
-```text
-init/data.js
-```
-
-> Run the initialization script carefully because seed scripts may modify or replace existing database data.
-
----
-
-# 🔑 Authentication & Authorization
-
-WanderLust uses session-based authentication.
-
-The authentication flow is approximately:
-
-```text
-User
-  │
-  ▼
-Signup / Login
-  │
-  ▼
-Passport Authentication
-  │
-  ▼
-Session Created
-  │
-  ▼
-Authenticated Requests
-  │
-  ▼
-Authorization Middleware
-  │
-  ├── Listing Owner
-  │
-  └── Review Author
-```
-
-Protected operations include actions such as:
-
-* Creating listings
-* Editing listings
-* Deleting listings
-* Creating reviews
-* Deleting reviews
-
----
-
-# 🧩 Middleware
-
-The application uses custom Express middleware for:
-
-### Authentication
-
-Checks whether the user is logged in before accessing protected routes.
-
-### Authorization
-
-Verifies that the authenticated user has permission to modify a particular listing or review.
-
-### Validation
-
-Validates incoming listing and review data before it reaches the database.
-
-Example middleware flow:
-
-```text
-Request
-   ↓
-Authentication
-   ↓
-Authorization
-   ↓
-Validation
-   ↓
-Route Handler
-   ↓
-Database
-```
-
----
-
-# ⚠️ Error Handling
-
-WanderLust uses centralized error handling to provide consistent responses when something goes wrong.
-
-### `ExpressError.js`
-
-Provides a custom error class for application-specific errors.
-
-### `wrapAsync.js`
-
-Simplifies handling errors from asynchronous Express route handlers.
-
-Instead of repeatedly writing:
-
-```javascript
-try {
-    // async operation
-} catch (err) {
-    next(err);
-}
-```
-
-asynchronous route handlers can be wrapped using:
-
-```javascript
-wrapAsync(async (req, res) => {
-    // async operation
-});
-```
-
-Errors are then forwarded to the centralized Express error-handling middleware.
-
----
-
-# 🌐 Deployment
-
-The application is configured for deployment using **Vercel**.
-
-The repository contains:
-
-```text
-vercel.json
-```
-
-for deployment configuration.
-
-### Production Requirements
-
-Before deploying, make sure that:
-
-1. Your MongoDB database is accessible from the deployment environment.
-2. Production environment variables are configured.
-3. Your session store is suitable for production.
-4. MongoDB credentials are not hardcoded.
-5. `vercel.json` correctly points to the application entry point.
-6. All required dependencies are listed in `package.json`.
-
-### Environment Variables on Vercel
-
-Configure the required variables in your Vercel project settings rather than committing them to GitHub.
-
-For example:
-
-```text
-ATLASDB
-SECRET
-```
-
----
-
-# 🔒 Security
-
-The project follows several basic security practices:
-
-* Environment variables for sensitive configuration
-* Authentication for protected routes
-* Authorization for resource ownership
-* Server-side input validation
-* MongoDB schema validation
-* Session-based authentication
-* Centralized error handling
-
-**Never expose:**
-
-```text
-MongoDB passwords
-Session secrets
-API keys
-Private credentials
-.env files
-```
-
----
-
-# 📸 Application Flow
-
-```text
-                 WanderLust
-                     │
-          ┌──────────┴──────────┐
-          │                     │
-       Discover              Account
-          │                     │
-     View Listings       ┌──────┴──────┐
-          │              │             │
-          ▼            Login         Signup
-      Listing              │
-       Details              ▼
-          │          Authenticated
-     ┌────┴────┐            │
-     │         │            ▼
-   Reviews   Owner      Manage Content
-     │         │
-     ▼         ▼
-   Create    Create/Edit/Delete
-   Review       Listings
-```
-
----
-
-# 🎯 Future Improvements
-
-Potential improvements for future versions include:
-
-* [ ] Image upload and cloud storage
-* [ ] Interactive maps and geolocation
-* [ ] Advanced listing search
-* [ ] Category and price filtering
-* [ ] Pagination
-* [ ] Wishlist / favorites
-* [ ] Booking functionality
-* [ ] Improved responsive UI
-* [ ] Email notifications
-* [ ] Rate limiting
-* [ ] Automated testing
-* [ ] CI/CD pipeline
-* [ ] Production monitoring and logging
-
----
-
-# 👨‍💻 Author
-
-**Athar Ashraf War**
-
-Electronics & Telecommunication Engineering
-Jadavpur University
-
-### Links
-
-* GitHub: `https://github.com/atherr977`
-* Project Repository: `https://github.com/atherr977/WanderLust`
-
----
-
-# 📄 License
-
-This project is intended for educational and portfolio purposes.
-
----
-
-## ⭐ Acknowledgements
-
-This project was developed as a full-stack web development project to explore:
-
-* RESTful routing
-* MVC architecture
-* Express.js
-* MongoDB & Mongoose
-* Authentication & authorization
-* Server-side rendering with EJS
-* Middleware design
-* Data validation
-* Error handling
-* Full-stack deployment
+## Local Setup
+
+1. **Clone the repository and install dependencies**
+   ```bash
+   git clone https://github.com/atherr977/WanderLust.git
+   cd WanderLust
+   npm install
+   ```
+
+2. **Create a `.env` file** (copy from `.env.example` and fill in your values — never commit `.env`):
+   ```env
+   MONGO_URL=mongodb://127.0.0.1:27017/wanderlust
+   SECRET=your_random_session_secret
+   ADMIN_SECRET=your_admin_verification_secret
+   ```
+   You can generate random values locally with:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+3. **Seed sample listings (optional, local/empty database only)**
+   ```bash
+   node init/index.js
+   ```
+   This script deletes existing listings, creates or finds a `demo` user, and inserts the 29 categorized sample listings. It refuses to run when `NODE_ENV=production` unless you pass `--force`.
+
+4. **Start the server**
+   ```bash
+   npm start
+   ```
+   Open `http://localhost:8080`.
+
+## Environment Variables
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGO_URL` | MongoDB connection string (local MongoDB or MongoDB Atlas). |
+| `SECRET` | Secret used to sign Express sessions and encrypt the MongoDB session store. |
+| `ADMIN_SECRET` | Secret required to unlock `/admin/supporters` and verify or reject Noon Chai submissions. |
+| `PORT` | Optional server port (defaults to `8080`). |
+
+## Deployment (Vercel + MongoDB Atlas)
+
+1. In MongoDB Atlas, make sure your cluster is active and **Network Access** allows `0.0.0.0/0`.
+2. Connect this repository to Vercel (zero-config Express reads `app.js` and `vercel.json`, which includes `views/**` in the function bundle while serving `public/` from the CDN).
+3. Add `MONGO_URL`, `SECRET`, and `ADMIN_SECRET` in **Vercel Project Settings -> Environment Variables** for both **Production** and **Preview**. Paste only the raw values (no `KEY=` prefix or quotes).
+4. Redeploy after saving environment variables.
+
+## Supporter Verification Note
+
+Submissions from the "I've Paid - Add Me to Supporters" form (`POST /api/supporters`) are always saved with `status: "pending"` and never appear publicly automatically. Sign in at `/admin/supporters` using `ADMIN_SECRET` to match each entry against your UPI history before marking it `verified`. Public requests to `GET /api/supporters` return only verified entries and hide UTR numbers.
